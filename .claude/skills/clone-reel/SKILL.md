@@ -41,9 +41,15 @@ For every reference element pick our element of the **same size, place and role*
 their icon → our logo file (never drawn by hand), their UI panel →
 our panel, their feed posts → our real app clips (trimmed with `data-media-start`),
 their words → our words with the same word count/rhythm where possible. Only claims the product brief
-allows. Then change layout, colours and type enough that nobody takes the film for the creator's own work.
+allows. Keep the reference's look (backgrounds, colours, type, layout, frame shape): a clean reference with a new colour scheme
+on top usually looks worse. The film must still be plainly yours: your name, logo, words and screens; never the creator's name,
+logo, photos, characters or sign-off. A 4:3 or 1:1 reference keeps its shape on black in a tall file; a 16:9 one keeps its look
+and scene order, with the scenes stacked to fill the tall frame.
 
 ## 3. Build (HyperFrames)
+- **Re-aim every zoom at our content.** The measured x/y/scale fit the reference's pictures. Each zoom must end sharp on the thing being
+  said, whole: no word cut by the frame edge, no arrow at the wrong button, no logo over words, no blur left once it stops. Crop app
+  screens tight and enlarge small labels so they read on a phone. Check stills at every zoom's end, 470 px a frame, beside the reference.
 - One composition per shot in `compositions/<shot>.html`, each a paused GSAP timeline, helpers
   `F(n)` = reference frame → local seconds, `D(n)` = n/30; comment keys with reference frame numbers.
 - **Camera = one wrapper div** (`transform-origin: 0 0`) with the whole "world" at scale 1 inside; animate
@@ -56,6 +62,8 @@ allows. Then change layout, colours and type enough that nobody takes the film f
 - Initial hidden state in CSS (`opacity: 0`), not `tl.set` at 0 (check warns).
 
 ## 4. Voice on the reference's timing
+- **Never cut a line into pieces to hit the reference's word times**: it clips words. Place whole
+  lines, 50 ms before and 140 ms after the last sound; if one doesn't fit, use fewer words or a longer scene. No two lines overlap.
 - Write our lines with about the same syllables per phrase as theirs.
 - Generate 3 takes per line with any text-to-speech you have the rights to use (a local one such as Chatterbox
   works), and pick the best by speech recognition (`words.py` on each take against the line).

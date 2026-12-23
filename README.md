@@ -64,7 +64,7 @@ A full run over several niches can take 5 to 20 minutes.
 ## Use it fairly
 
 - Learn the mechanism (pacing, structure, camera rhythm). Don't take anyone's footage, audio, logo, characters, joke or script.
-- If a finished film could be mistaken for the original creator's work, change the layout, colours and type until it can't, or ask the creator.
+- A rebuilt film copies a look, not a person: use your own name, logo, words, screens, voice and music. If it could still be taken for the original creator's own work, change it or ask the creator.
 - A credit line does not license a song. Make your own track, or add a sound from the platform's own library when you post.
 - Downloaded samples are for private study: the scout deletes them after taking frames, and `media/` is never committed.
 - You are responsible for following each platform's terms and your local law.
