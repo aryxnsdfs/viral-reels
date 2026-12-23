@@ -41,8 +41,8 @@ For every reference element pick our element of the **same size, place and role*
 their icon → our logo file (never drawn by hand), their UI panel →
 our panel, their feed posts → our real app clips (trimmed with `data-media-start`),
 their words → our words with the same word count/rhythm where possible. Only claims the product brief
-allows. Keep the reference's look (backgrounds, colours, type, layout, frame shape): a clean reference with a new colour scheme
-on top usually looks worse. The film must still be plainly yours: your name, logo, words and screens; never the creator's name,
+allows. Keep the reference's layout, type, elements and frame shape. Recolour its accents to one brand colour of yours and its
+tints (one clean colour, not a new mix), and never use the reference's brand colours. The film must still be plainly yours: your name, logo, words and screens; never the creator's name,
 logo, photos, characters or sign-off. A 4:3 or 1:1 reference keeps its shape on black in a tall file; a 16:9 one keeps its look
 and scene order, with the scenes stacked to fill the tall frame.
 
