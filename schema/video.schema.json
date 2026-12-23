@@ -1,0 +1,61 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "viral-reels breakdown: data/videos/<id>.json",
+ "description": "Measured fields are written by `python -m scout`; `analysis` is written by the viral-analyst agent. Keep enum values as listed so the roll-up can count them; add a new value only when none fits (and add it here).",
+ "type": "object",
+ "required": ["id", "platform", "url", "metrics", "analysis"],
+ "properties": {
+  "id": {"type": "string"},
+  "platform": {"enum": ["youtube", "instagram"]},
+  "url": {"type": "string"},
+  "title": {"type": ["string", "null"]},
+  "channel": {"type": ["string", "null"]},
+  "niches": {"type": "array", "items": {"type": "string"}},
+  "found_via": {"type": "array", "items": {"type": "string"}},
+  "upload_date": {"type": ["string", "null"], "description": "YYYYMMDD"},
+  "first_seen": {"type": "string"},
+  "analysed_at": {"type": "string"},
+  "metrics": {"type": "object", "description": "views, likes, comments, followers, age_days, views_per_day, reach_x (views/followers), like_rate, comment_rate, score"},
+  "length_s": {"type": ["number", "null"]},
+  "cuts": {"type": ["object", "null"], "description": "cut_count, cuts_per_10s, avg_shot_s, first_cut_s (ffmpeg scene detection on a 360p sample)"},
+  "loudness_lufs": {"type": ["number", "null"]},
+  "music_meta": {"type": ["object", "null"], "description": "YouTube's own music credit, when it has one"},
+  "opening_words": {"type": ["string", "null"], "description": "speech in the first 3 s (captions or local whisper)"},
+  "has_speech": {"type": "boolean"},
+  "caption_first_line": {"type": ["string", "null"]},
+  "hashtags": {"type": "array", "items": {"type": "string"}},
+  "media": {"type": ["object", "null"], "description": "sheet / hook_sheet paths under media/ (gitignored)"},
+  "analysis": {
+   "type": "object",
+   "properties": {
+    "hook": {"type": "object", "properties": {
+     "first_2s_visual": {"type": ["string", "null"], "description": "what is on screen and moving in 0-2 s"},
+     "first_line": {"type": ["string", "null"], "description": "first spoken line, or null"},
+     "on_screen_text": {"type": ["string", "null"], "description": "the text on screen in 0-2 s, verbatim"},
+     "hook_type": {"enum": ["pov-statement", "relatable-question", "time-stamp", "bold-claim", "mid-action", "conflict-line", "reaction-face", "visual-gag", "text-only-setup", "callout", "list-promise", "other", null]}}},
+    "format": {"enum": ["pov-skit", "office-sitcom", "multi-character-solo", "creator-reacts", "green-screen-commentary", "storytime", "street-interview", "day-in-the-life", "satisfying-asmr", "tutorial-hack", "before-after", "text-on-screen-montage", "genre-parody", "3d-animation", "ai-animation", "clay-stop-motion", "meme-edit", "screen-recording-demo", "motion-design-product-concept", "duet-remix", "other", null]},
+    "format_notes": {"type": ["string", "null"]},
+    "structure": {"type": ["string", "null"], "description": "beats in order, one line: setup > turn > punch > loop"},
+    "on_screen_text_style": {"type": ["string", "null"], "description": "font look, colour, outline/box, position, words per card, how often it changes"},
+    "captions_burned_in": {"type": ["boolean", "null"]},
+    "voice": {"type": "object", "properties": {
+     "kind": {"enum": ["real-person", "ai-tts", "voice-changer", "lip-sync-to-audio", "none", "mixed", null]},
+     "tone": {"type": ["string", "null"], "description": "e.g. deadpan, exasperated, hype, whisper, narrator"},
+     "pace": {"enum": ["slow", "natural", "fast", "very-fast", null]},
+     "notes": {"type": ["string", "null"]}}},
+    "sound": {"type": "object", "properties": {
+     "kind": {"enum": ["trending-song", "trending-sound-clip", "original-audio", "library-music-bed", "voice-only", "sfx-driven", "silence", "mixed", null]},
+     "name": {"type": ["string", "null"], "description": "song/sound name when known (music credit, description or comments); null when unknown"},
+     "genre": {"type": ["string", "null"], "description": "e.g. phonk, lofi, bollywood-remix, pop chorus, cinematic, funk"},
+     "reused_or_original": {"enum": ["reused", "original", "unknown", null]},
+     "notes": {"type": ["string", "null"]}}},
+    "loop": {"type": ["boolean", "string", "null"], "description": "true/false, or a short 'how' string"},
+    "comment_themes": {"type": "array", "items": {"type": "string"}, "description": "3-6 short themes: why people like it / what they say, paraphrased (no long quotes)"},
+    "why_it_works": {"type": ["string", "null"]},
+    "copyable_pattern": {"type": ["string", "null"], "description": "one line we could reuse for our own film without copying the video"},
+    "fit": {"type": "object", "description": "per product: {score: 0-3, why: one line}"},
+    "do_not_copy": {"type": ["string", "null"], "description": "what would be too close to this creator's work"}
+   }
+  }
+ }
+}

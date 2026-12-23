@@ -1,0 +1,13 @@
+{
+ "_about": "What you make films for. Paths are relative to source_root (relative to this repo, or absolute; env VR_SOURCE_ROOT overrides). topics: '## <id>' blocks with 'Hook:', 'Pain:', 'Answer:', 'Angle:' lines. brief: markdown with a 'Claims we must not make' section. Optional: log (CSV with product and topic_id columns: topics already used) and runs (folders named <date>-<product> holding film.json: what your last films did).",
+ "source_root": ".",
+ "utc_offset_hours": 0,
+ "products": {
+  "my-product": {
+   "short": "Mine",
+   "about": "My Product (one line: what it does and for whom)",
+   "topics": "examples/my-product/topics.md",
+   "brief": "examples/my-product/brief.md"
+  }
+ }
+}

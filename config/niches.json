@@ -1,0 +1,22 @@
+{
+ "_about": "What the scout looks for. Each niche: YouTube hashtags (their Shorts feed), search phrases, and channels to watch (outliers against a channel's own median are the strongest signal). must_match: a case-insensitive regex the title, description or tags must hit (cuts hashtag noise).",
+ "defaults": {"per_source": 25, "max_age_days": 45, "max_duration_s": 90, "min_views": 50000, "deep_per_niche": 3},
+ "niches": {
+  "my-niche": {
+   "for": ["my-product"],
+   "hashtags": ["productivityhacks", "worklife"],
+   "searches": ["productivity app demo #shorts", "work pov #shorts"],
+   "channels": [],
+   "instagram_urls": [],
+   "must_match": "work|office|app|tool|productivity|job"
+  }
+ },
+ "instagram": {
+  "_about": "Topics of https://www.instagram.com/popular/<topic>/ to read in a browser without signing in. Topic -> niche.",
+  "max_age_days": 120,
+  "min_views": 100000,
+  "topics": {"productivityhacks": "my-niche"},
+  "topics_unavailable": [],
+  "creators": {}
+ }
+}
